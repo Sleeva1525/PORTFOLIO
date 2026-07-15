@@ -5,7 +5,7 @@ import { profileData } from '../../data/profile';
 import './Hero.css';
 
 const Hero = () => {
-  const { name, title, tagline, profileImage } = profileData.personal;
+  const { name, title, tagline } = profileData.personal;
 
   const handleScrollToProjects = () => {
     const target = document.querySelector('#projects');
@@ -27,7 +27,7 @@ const Hero = () => {
         >
           <div className="hero-image-frame">
             <img 
-              src={profileImage} 
+              src="/profile.jpeg" 
               alt={name} 
               className="hero-profile-img" 
             />
