@@ -1,0 +1,195 @@
+/* src/components/Navbar/Navbar.css */
+
+/* Force global smooth scrolling behavior across sections */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px; /* Aligns target scroll points comfortably below the floating navbar */
+}
+
+/* Wrapper to center the floating capsule on top of the screen */
+.navbar-fixed-container {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 0 24px;
+  pointer-events: none; /* Let clicks pass through empty space */
+}
+
+/* Floating Rounded Glass Capsule Navbar */
+.navbar-wrapper {
+  pointer-events: auto; /* Enable clicks back on the bar itself */
+  width: 100%;
+  max-width: var(--max-width);
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  border-radius: 100px; /* Fully rounded capsule */
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* PURE iOS GLASS FINISH */
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.03), 
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Slightly tighter and cleaner look on scroll */
+.navbar-wrapper.is-scrolled {
+  height: 62px;
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.06), 
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.navbar-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand Logo (GSK) */
+.navbar-logo {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #111111;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.navbar-logo:hover {
+  opacity: 0.8;
+}
+
+/* Sub-Pill Navigation Inner Bar */
+.nav-menu-links {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 4px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-item-link {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-link-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  position: relative;
+  z-index: 2;
+  transition: color 0.25s ease;
+}
+
+/* ACTIVE PILL GLOW: Changes text color to white over the blue pill background */
+.nav-item-link.active .nav-link-label {
+  color: #ffffff;
+}
+
+.nav-item-link:hover .nav-link-label {
+  color: #111111;
+}
+
+.nav-item-link.active:hover .nav-link-label {
+  color: #ffffff;
+}
+
+/* ACTIVE SLIDING PILL BACKGROUND - Solid iOS-style Royal/Sky Blue */
+.active-pill-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--accent); /* Blue selection pill */
+  border-radius: 100px;
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+/* Resume Action Button Layout */
+.nav-action-button-wrap {
+  display: flex;
+  align-items: center;
+}
+
+/* PURE BLACK RESUME BUTTON WITH BLUE INTERACTIVE HOVER STATE */
+.navbar-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #111111; /* Changed to solid, premium black */
+  padding: 10px 18px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.15);
+}
+
+.navbar-resume-btn:hover {
+  background: var(--accent); /* Shifts smoothly to signature blue on hover */
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+}
+
+.navbar-resume-btn svg {
+  transition: transform 0.2s ease;
+}
+
+.navbar-resume-btn:hover svg {
+  transform: translateY(1px);
+}
+
+/* Responsive Rules to adapt to smaller screens */
+@media (max-width: 1024px) {
+  .nav-item-link {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 890px) {
+  .navbar-fixed-container {
+    top: 10px;
+    padding: 0 12px;
+  }
+  
+  .navbar-wrapper {
+    padding: 0 16px;
+    height: 60px;
+  }
+
+  .nav-menu-links {
+    display: none; /* Hidden on smaller displays to prevent mobile navigation overcrowding */
+  }
+}

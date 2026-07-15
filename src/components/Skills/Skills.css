@@ -1,0 +1,147 @@
+/* =======================================
+   SKILLS
+======================================= */
+
+.skills{
+
+    position:relative;
+
+}
+
+.skills-header{
+
+    max-width:700px;
+
+    margin-bottom:70px;
+
+}
+
+.skills-header h2{
+
+    font-size:clamp(2.3rem,5vw,4rem);
+
+    line-height:1.15;
+
+}
+
+.skills-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.skill-card{
+
+    padding:42px;
+
+    transition:.35s;
+
+}
+
+.skill-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.skill-card h3{
+
+    font-size:1.6rem;
+
+    margin-bottom:18px;
+
+}
+
+.skill-card p{
+
+    color:var(--text-light);
+
+    line-height:1.9;
+
+    margin-bottom:32px;
+
+}
+
+.tech-list{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+}
+
+.tech-item{
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    background:white;
+
+    border:1px solid rgba(0,0,0,.06);
+
+    font-size:.9rem;
+
+    transition:.3s;
+
+}
+
+.tech-item:hover{
+
+    background:var(--accent);
+
+    color:white;
+
+}
+
+/* ==========================
+   TABLET
+========================== */
+
+@media(max-width:992px){
+
+.skills-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+.skills-header{
+
+text-align:center;
+
+}
+
+.skill-card{
+
+padding:28px;
+
+}
+
+.skills-header h2{
+
+font-size:2.4rem;
+
+}
+
+.tech-list{
+
+justify-content:center;
+
+}
+
+}

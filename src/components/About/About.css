@@ -1,0 +1,140 @@
+/* ==========================================
+   ABOUT SECTION
+========================================== */
+
+.about {
+  background: transparent;
+}
+
+.about-header {
+  max-width: 760px;
+  margin-bottom: 70px;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 18px;
+
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+
+  color: var(--accent);
+}
+
+.about-header h2 {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1.15;
+  font-weight: 700;
+
+  color: var(--text);
+}
+
+.about-content {
+  padding: 55px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  margin-bottom: 70px;
+}
+
+.about-content p {
+  font-size: 1.08rem;
+  line-height: 1.95;
+  color: var(--text-light);
+}
+
+.about-content strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.highlight-card {
+  padding: 40px;
+  transition: all 0.35s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-8px);
+}
+
+.highlight-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 18px;
+
+  color: var(--text);
+}
+
+.highlight-card p {
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 992px) {
+
+  .about-header {
+    margin-bottom: 55px;
+  }
+
+  .about-content {
+    padding: 40px;
+  }
+
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .about {
+    padding-top: 40px;
+  }
+
+  .about-header {
+    text-align: center;
+  }
+
+  .about-header h2 {
+    font-size: 2.4rem;
+  }
+
+  .about-content {
+    padding: 28px;
+    gap: 22px;
+  }
+
+  .about-content p {
+    font-size: 1rem;
+    text-align: justify;
+  }
+
+  .highlight-card {
+    padding: 28px;
+  }
+
+  .highlight-card h3 {
+    font-size: 1.15rem;
+  }
+
+}

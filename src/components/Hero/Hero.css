@@ -1,0 +1,161 @@
+/* src/components/Hero/Hero.css */
+.hero-section {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 24px 80px 24px;
+  background-color: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Stacks elements in a clean vertical column directly down the center */
+.hero-container {
+  width: 100%;
+  max-width: 800px; /* Constrained width to perfectly match About/Skills sections */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px; /* Smooth spacing between photo and content */
+}
+
+/* Profile Image Styling placed elegantly at the top */
+.hero-image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.hero-image-frame {
+  position: relative;
+  width: 200px; /* Slightly more compact for an integrated centralized aesthetic */
+  height: 200px;
+  border-radius: 50%; /* Fully round shape to mirror the classic centered theme */
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  border: 4px solid #ffffff;
+  background: #f3f4f6;
+  transition: transform 0.3s ease;
+}
+
+.hero-image-frame:hover {
+  transform: scale(1.03);
+}
+
+.hero-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Centralized copy structure matching other section layouts */
+.hero-content {
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.hero-welcome {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent); /* Signature Blue */
+  margin-bottom: 20px;
+  background: rgba(37, 99, 235, 0.08);
+  padding: 6px 16px;
+  border-radius: 100px;
+  display: inline-block;
+}
+
+.hero-name {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 5.5vw, 56px);
+  font-weight: 900;
+  color: #111111;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 700;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  margin-bottom: 20px;
+  max-width: 650px;
+}
+
+.hero-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: 450;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 36px;
+  max-width: 600px;
+}
+
+/* Action button alignment */
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* SIGNATURE BLUE VIEW PROJECTS BUTTON */
+.hero-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent); /* Rich blue background */
+  padding: 14px 28px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-primary-btn:hover {
+  background-color: #1d4ed8; /* Darker blue state on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+}
+
+.hero-primary-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.hero-primary-btn:hover svg {
+  transform: translateY(2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 120px 20px 60px 20px;
+  }
+  
+  .hero-container {
+    gap: 24px;
+  }
+
+  .hero-image-frame {
+    width: 160px;
+    height: 160px;
+  }
+}
